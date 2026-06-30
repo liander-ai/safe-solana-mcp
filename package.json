@@ -1,0 +1,36 @@
+{
+  "name": "safe-solana-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server that gives AI agents safe, policy-gated access to Solana: read accounts and balances, and prepare transfers that are simulated and checked against spending limits and an allowlist before any signing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Li Lander",
+  "bin": {
+    "safe-solana-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@solana/web3.js": "^1.98.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
