@@ -24,6 +24,9 @@
     "test": "tsx --test src/*.test.ts"
   },
   "dependencies": {
+    "@dfinity/agent": "^3.4.3",
+    "@dfinity/candid": "^3.4.3",
+    "@dfinity/principal": "^3.4.3",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@solana/web3.js": "^1.98.4",
     "zod": "^4.4.3"

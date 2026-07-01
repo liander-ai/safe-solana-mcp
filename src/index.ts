@@ -13,6 +13,7 @@ import {
   getRecentSignatures,
   makeConnection,
 } from "./solana.js";
+import { getIcpTokenBalance } from "./icp.js";
 
 const cfg = loadConfig();
 const conn = makeConnection(cfg);
@@ -160,6 +161,26 @@ server.registerTool(
       howToSubmit:
         "Deserialize this transaction, sign it with the sender's keypair, and send it with your own client. This server intentionally does not sign or broadcast.",
     });
+  },
+);
+
+server.registerTool(
+  "icp_token_balance",
+  {
+    title: "Read an ICRC-1 token balance on the Internet Computer",
+    description:
+      "Chain Fusion read: fetch an ICRC-1 token's symbol, decimals, and a principal's balance from an ICP ledger canister (for example ckBTC, ckETH, or ICP). Read-only.",
+    inputSchema: {
+      ledger: z.string().describe("ICRC-1 ledger canister id, e.g. mxzaz-hqaaa-aaaar-qaada-cai for ckBTC"),
+      owner: z.string().describe("Owner principal id"),
+    },
+  },
+  async ({ ledger, owner }) => {
+    try {
+      return ok(await getIcpTokenBalance(ledger, owner));
+    } catch (e) {
+      return fail(`icp_token_balance failed: ${(e as Error).message}`);
+    }
   },
 );
 

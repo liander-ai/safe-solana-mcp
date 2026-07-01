@@ -29,6 +29,11 @@ The policy check is a single pure function (`src/policy.ts`), so it is easy to a
 | `recent_transactions` | read | Recent transaction signatures for an address. |
 | `prepare_transfer` | guarded | Policy-check and simulate a transfer, then stage it. Returns an `actionId`. |
 | `execute_action` | guarded | Re-check policy and return the unsigned transaction to sign yourself. |
+| `icp_token_balance` | read | Chain Fusion read: an ICRC-1 token's symbol, decimals, and a principal's balance from an Internet Computer ledger canister. |
+
+## Chain Fusion
+
+The same agent surface can look across chains. `icp_token_balance` reads an ICRC-1 token (ckBTC, ckETH, ICP, and so on) straight from its ledger canister on the Internet Computer, no bridge involved, so an agent can compare a Solana balance and an ICP token balance in one place. It is a read-only query call.
 
 ## Configuration
 
@@ -79,4 +84,4 @@ Devnet-first reference, unaudited. The transfer path is intentionally unsigned: 
 
 ## Stack
 
-TypeScript, the official MCP SDK, and `@solana/web3.js`.
+TypeScript, the official MCP SDK, `@solana/web3.js`, and `@dfinity/agent` for the Internet Computer read.
