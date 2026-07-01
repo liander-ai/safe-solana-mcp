@@ -125,3 +125,10 @@ Devnet-first reference, unaudited. The transfer path is intentionally unsigned: 
 ## Stack
 
 TypeScript, the official MCP SDK, `@solana/web3.js`, and `@dfinity/agent` for the Internet Computer read.
+
+## More demos
+
+- **[chain-fusion-solana-wallet](https://github.com/liander-ai/chain-fusion-solana-wallet)** - a Solana wallet owned by an Internet Computer canister (threshold Ed25519, no bridge)
+- **[anchor-staking-rewards](https://github.com/liander-ai/anchor-staking-rewards)** - a token staking vault with time-based rewards and a LiteSVM test suite
+
+More at [github.com/liander-ai](https://github.com/liander-ai).
