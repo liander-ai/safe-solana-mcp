@@ -35,6 +35,46 @@ The policy check is a single pure function (`src/policy.ts`), so it is easy to a
 
 The same agent surface can look across chains. `icp_token_balance` reads an ICRC-1 token (ckBTC, ckETH, ICP, and so on) straight from its ledger canister on the Internet Computer, no bridge involved, so an agent can compare a Solana balance and an ICP token balance in one place. It is a read-only query call.
 
+## Example session
+
+An agent connected to the server, running with a `0.5` SOL per-transfer cap on devnet:
+
+```text
+You    ▸ What's the balance of 7QFbRS…QeGgY, and send 5 SOL from it to 9xQeV7…?
+
+Claude ▸ get_balance(7QFbRS…QeGgY)
+         { "sol": 1.78, "lamports": 1780000000 }
+
+Claude ▸ prepare_transfer(from 7QFbRS…, to 9xQeV7…, sol 5)
+         blocked by policy: amount 5000000000 lamports exceeds the
+         per-transfer cap of 500000000 lamports
+
+Claude ▸ The address holds 1.78 SOL. I did not stage the 5 SOL transfer,
+         it is over the 0.5 SOL cap this server enforces. Lower the amount,
+         or raise MAX_SOL_PER_TRANSFER if a larger send is intended.
+
+You    ▸ Fine, prepare 0.1 SOL instead.
+
+Claude ▸ prepare_transfer(from 7QFbRS…, to 9xQeV7…, sol 0.1)
+         { "actionId": "5f3c…", "simulation": "passed" }
+
+Claude ▸ execute_action(5f3c…)
+         { "unsignedTransactionBase64": "AQAB…",
+           "howToSubmit": "sign with the sender's key and broadcast yourself" }
+
+Claude ▸ Staged and simulated cleanly. Here is the unsigned transaction,
+         sign it with your wallet and submit it. I never held a key.
+```
+
+And a Chain Fusion read on the Internet Computer:
+
+```text
+You    ▸ How much ckBTC does principal xhk7d… hold?
+
+Claude ▸ icp_token_balance(ledger mxzaz-hqaaa-aaaar-qaada-cai, owner xhk7d…)
+         { "symbol": "ckBTC", "decimals": 8, "uiAmount": 0.0123 }
+```
+
 ## Configuration
 
 All optional. Defaults are safe (devnet, 1 SOL cap, no allowlist, mainnet off).
